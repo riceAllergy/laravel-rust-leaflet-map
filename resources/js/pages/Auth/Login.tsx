@@ -1,0 +1,11 @@
+import { Link, useForm } from '@inertiajs/react';
+import type { FormEvent } from 'react';
+
+export default function Login() {
+    const form = useForm({ email: '', password: '', remember: true });
+    function submit(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        form.post('/login');
+    }
+    return <div className="auth-shell"><div className="auth-aside"><Link href="/" className="brand-lockup"><span className="brand-mark"><span /></span><span className="brand-copy"><strong>mapcraft</strong><small>ATLAS / FIELD SYSTEM</small></span></Link><div className="auth-art"><div className="auth-orbit orbit-one" /><div className="auth-orbit orbit-two" /><div className="auth-map-grid" /><div className="auth-pin">⌖</div><div className="auth-art-caption">A CLEARER VIEW<br />OF WHAT MATTERS.</div></div><div className="auth-aside-bottom">FIELD NOTES, LOCATIONS, AND THE CONTEXT BETWEEN THEM.</div></div><main className="auth-main"><div className="auth-form-wrap"><p className="eyebrow">WELCOME BACK / 01</p><h1>Return to<br /><em>the field.</em></h1><p className="auth-intro">Sign in to continue your map and location register.</p><form onSubmit={submit} className="auth-form"><label className="field"><span>Email address</span><input type="email" autoComplete="email" value={form.data.email} onChange={(e) => form.setData('email', e.target.value)} required />{form.errors.email && <small className="field-error">{form.errors.email}</small>}</label><label className="field"><span>Password</span><input type="password" autoComplete="current-password" value={form.data.password} onChange={(e) => form.setData('password', e.target.value)} required />{form.errors.password && <small className="field-error">{form.errors.password}</small>}</label><label className="check-field"><input type="checkbox" checked={form.data.remember} onChange={(e) => form.setData('remember', e.target.checked)} /><span>Keep me signed in</span></label><button className="button button-primary auth-submit" disabled={form.processing}>Sign in <span>↗</span></button></form><p className="auth-switch">New to the atlas? <Link href="/register">Create an account ↗</Link></p></div><div className="auth-footer">MAPCRAFT ATLAS <span>PRIVATE FIELD WORKSPACE</span></div></main></div>;
+}

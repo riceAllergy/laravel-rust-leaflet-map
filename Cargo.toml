@@ -1,0 +1,28 @@
+[package]
+name = "mapcraft-atlas"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+
+[lib]
+name = "app"
+
+[[bin]]
+name = "mapcraft-atlas"
+path = "src/main.rs"
+
+[dependencies]
+laravel-rust = { version = "=0.4.0", features = ["database-postgres"] }
+mimalloc = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false

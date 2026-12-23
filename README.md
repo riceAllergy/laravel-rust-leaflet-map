@@ -1,78 +1,145 @@
-<p align="center"><img src="https://res.cloudinary.com/dtfbvvkyp/image/upload/v1566331377/laravel-logolockup-cmyk-red.svg" width="400"></p>
+# Mapcraft Atlas
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/d/total.svg" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/v/stable.svg" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/license.svg" alt="License"></a>
-</p>
+A field-ready starter for private location registers, map-based CRUD, and GeoJSON work. It is a **native Laravel Rust application** with an Inertia React/TypeScript frontend and **Leaflet 1.9.4**. There is no PHP runtime, Composer project, Artisan application, or PHP sidecar.
 
-## About Laravel
+The project is based on the uploaded `crud-map-laravel-leafletJS` repository. It preserves the original map-first property register while replacing its legacy Laravel 7/PHP architecture and repairing unsafe CRUD and mapping patterns.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+> **Framework status:** Laravel Rust is currently beta (0.x). This repository pins `laravel-rust = 0.4.0`; expect pre-1.0 breaking changes and consult the matching versioned framework documentation before upgrading.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## What is included
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Native Rust server with Laravel Rust routing, middleware, typed models, migrations, authentication, validation, storage, and Inertia responses.
+- React 19, TypeScript, Inertia, Tailwind CSS 4, Vite Plus, and Leaflet 1.9.4.
+- Authenticated location CRUD with per-user record isolation.
+- Click-to-place and draggable coordinate picker with range validation.
+- GeoJSON `FeatureCollection` output and a Rust structural/coordinate analyzer.
+- Validated image uploads on Laravel's public disk.
+- PostgreSQL-first schema, health route, example environment, CI workflow, learning path, and migration/research guides.
+- Leaflet 2.0 deep research and upgrade checklist, without changing the runtime Leaflet dependency.
 
-## Learning Laravel
+## Requirements
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- Rust 1.99 or later.
+- Node.js 22.18 or later on Node 22, 24.11 or later on Node 24, or Node 26 or later.
+- npm compatible with the installed Node version.
+- PostgreSQL (the project is configured for PostgreSQL by default).
+- Git.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1500 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Local setup
 
-## Laravel Sponsors
+```bash
+cp .env.example .env
+cargo run -- key:generate
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+Create the PostgreSQL database named `mapcraft_atlas`, or update `DATABASE_URL` in `.env` to an existing database. Then install frontend packages, apply the migrations, and start the app:
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[British Software Development](https://www.britishsoftware.co)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- [UserInsights](https://userinsights.com)
-- [Fragrantica](https://www.fragrantica.com)
-- [SOFTonSOFA](https://softonsofa.com/)
-- [User10](https://user10.com)
-- [Soumettre.fr](https://soumettre.fr/)
-- [CodeBrisk](https://codebrisk.com)
-- [1Forge](https://1forge.com)
-- [TECPRESSO](https://tecpresso.co.jp/)
-- [Runtime Converter](http://runtimeconverter.com/)
-- [WebL'Agence](https://weblagence.com/)
-- [Invoice Ninja](https://www.invoiceninja.com)
-- [iMi digital](https://www.imi-digital.de/)
-- [Earthlink](https://www.earthlink.ro/)
-- [Steadfast Collective](https://steadfastcollective.com/)
-- [We Are The Robots Inc.](https://watr.mx/)
-- [Understand.io](https://www.understand.io/)
-- [Abdel Elrafa](https://abdelelrafa.com)
-- [Hyper Host](https://hyper.host)
-- [Appoly](https://www.appoly.co.uk)
-- [OP.GG](https://op.gg)
+```bash
+npm install
+cargo run -- migrate
+npm run dev
+```
 
-## Contributing
+Open `http://127.0.0.1:8000`. The `dev` script starts the Rust server and Vite together. Register a user, then create location records from the map.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+The example `.env` defaults the map to Pakandangan, West Sumatra. Configure the location, zoom, or tile provider through `MAP_DEFAULT_LAT`, `MAP_DEFAULT_LNG`, `MAP_DEFAULT_ZOOM`, `MAP_MAX_ZOOM`, `MAP_TILE_URL`, and `MAP_TILE_ATTRIBUTION`.
 
-## Code of Conduct
+## Useful commands
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+# Repository and Rust
+python3 scripts/repo_preflight.py
+cargo fmt --all -- --check
+cargo test
+cargo clippy --all-targets -- -D warnings
+cargo run -- route:list
 
-## Security Vulnerabilities
+# Frontend
+npm run types:check
+npm run check
+npm run build
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# Production binary and frontend assets
+cargo build --release
+npm run build
+```
 
-## License
+Generate and commit `Cargo.lock` and `package-lock.json` after the first dependency resolution so later builds use the exact dependency graph. Keep `.env`, production credentials, and real user data out of source control.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Routes
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/` | Redirect to sign-in or the location register |
+| GET / POST | `/login` | Sign-in page and session login |
+| GET / POST | `/register` | Registration page and account creation |
+| POST | `/logout` | End the current session |
+| GET | `/account` | Current authenticated account |
+| GET | `/assets` | Register overview and map |
+| GET | `/assets/create` | New location form |
+| POST | `/assets` | Create location |
+| GET | `/assets/{id}` | View a location |
+| GET | `/assets/{id}/edit` | Edit form |
+| PUT | `/assets/{id}` | Update location |
+| DELETE | `/assets/{id}` | Delete location |
+| GET | `/assets.geojson` | Authenticated GeoJSON `FeatureCollection` |
+| POST | `/geojson/analyze` | Authenticated GeoJSON analysis |
+| GET | `/api/version` | Small API/version response |
+| GET | `/up` | Framework health check |
+
+All location routes are behind authentication. Record lookup also scopes by the authenticated user's `user_id`; knowing another record's numeric ID is not enough to access or modify it.
+
+## Project map
+
+```text
+src/
+  app.rs                    Laravel Rust application composition
+  config/map.rs             validated map and tile configuration
+  http/handlers/             auth, home, and asset request handlers
+  http/middleware/           shared Inertia props
+  models/                    typed User and Asset models
+  routes/                    web and API routes
+  services/geojson.rs        GeoJSON validation and summary service
+resources/
+  js/components/AssetMap.tsx Leaflet 1.x map lifecycle and picker
+  js/pages/                  Inertia React pages
+  css/app.css                application and map styles
+  views/app.html              Inertia root view
+ database/migrations/        Rust migration functions
+ docs/                       architecture, learning, migration, and research
+ tests/                       test guidance; unit tests live beside Rust modules
+```
+
+## Leaflet version policy
+
+The app intentionally stays on `leaflet: 1.9.4` and `@types/leaflet` 1.9.20+. The map component therefore uses the 1.x default import and factory API (`import L from 'leaflet'`, `L.map`, `L.tileLayer`, `L.marker`, and `L.geoJSON`). Do not paste Leaflet 2.0 examples into this component until the dependency and typings are deliberately migrated together.
+
+Read [Leaflet 2.0 deep research](docs/LEAFLET_2_DEEP_RESEARCH.md) for the current beta status, API changes, compatibility risks, and a gated migration plan.
+
+## Learning order
+
+1. Follow [the learning path](docs/LEARNING_PATH.md) and run the existing CRUD flow.
+2. Read [the architecture guide](docs/ARCHITECTURE.md), then trace a request from `routes/web.rs` to a handler, model, and Inertia page.
+3. Learn [Laravel Rust patterns](docs/LARAVEL_RUST.md) for validation, authentication, typed database access, and files.
+4. Study [the GeoJSON contract](docs/GEOJSON_CONTRACT.md), especially coordinate order and ring structure.
+5. Explore [the original-data migration guide](docs/DATA_MIGRATION.md) before importing records from the older project.
+6. Use the Leaflet 2 research guide as a reading exercise; keep the current runtime on 1.9.4.
+
+## Important operational notes
+
+- The default OpenStreetMap raster tile endpoint is suitable for light development/demo usage only. Visible attribution, a valid identifying User-Agent/Referer, and tile cache behavior matter; bulk downloads and prefetching are prohibited by the public tile policy. Use a tile provider or self-hosted service for production scale.
+- A map marker is a coordinate, not a surveyed parcel boundary or legal ownership proof.
+- The map page returns the latest 2,000 records per user. This is an intentional starter guardrail, not a substitute for cursor pagination or clustering at larger scale.
+- Uploaded images use the public disk and are served below `/storage`. Do not use this disk for confidential files.
+- Laravel Rust is beta. Pin the framework version and run the full CI suite before any framework upgrade.
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Laravel Rust guide](docs/LARAVEL_RUST.md)
+- [Leaflet 2.0 deep research](docs/LEAFLET_2_DEEP_RESEARCH.md)
+- [GeoJSON contract](docs/GEOJSON_CONTRACT.md)
+- [Legacy data migration](docs/DATA_MIGRATION.md)
+- [Learning path and exercises](docs/LEARNING_PATH.md)
+- [Deployment checklist](docs/DEPLOYMENT.md)
+- [Contributing](CONTRIBUTING.md)

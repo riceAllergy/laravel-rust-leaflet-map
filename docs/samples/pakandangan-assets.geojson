@@ -1,0 +1,36 @@
+{
+  "type": "FeatureCollection",
+  "name": "Mapcraft Atlas sample",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "sample-field-office",
+      "properties": {
+        "owner": "Example field office",
+        "address": "Pakandangan, West Sumatra",
+        "category": "Public facility",
+        "area_sqm": null,
+        "url": "/assets/1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [100.2701533, -0.629967]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sample-agricultural-site",
+      "properties": {
+        "owner": "Example agricultural site",
+        "address": "Near Pakandangan, West Sumatra",
+        "category": "Agriculture",
+        "area_sqm": 1250.5,
+        "url": "/assets/2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [100.2731, -0.6322]
+      }
+    }
+  ]
+}
